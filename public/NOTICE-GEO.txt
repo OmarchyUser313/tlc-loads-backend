@@ -1,0 +1,50 @@
+TLC Loads Census / GNIS / Natural Earth Geo NOTICE
+
+Data files: us-cities.json, us-state-geom.json, us-cities.js, us-state-geom.js
+
+U.S. Census Bureau data:
+  The 2023 Gazetteer, 2020 Centers of Population, and 2023 Cartographic
+  Boundary Files are works of the U.S. Census Bureau and are public domain
+  in the United States under 17 U.S.C. § 105. Attribution is provided;
+  no endorsement is implied.
+  Census Data Standard DS027: https://www2.census.gov/foia/ds_policies/ds027.pdf
+  - 2023 Gazetteer place national:
+    https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_place_national.zip
+    SHA-256: 3c8b23c0dcdb15c0ebd16fee7373e032466e6b585650aa219bc1bee5ac8bd58f
+  - 2023 Gazetteer county subdivisions national:
+    https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_cousubs_national.zip
+    SHA-256: 22f4892eadaa4236add3b3dd015dff401e74e1aef32a7717a15e44c23dbdc1f3
+  - 2020 Centers of Population by state:
+    https://www2.census.gov/geo/docs/reference/cenpop2020/CenPop2020_Mean_ST.txt
+    SHA-256: af37e0d68c617f417ef805a94c07cbb0f788863e3cc4db21a3b35f28766f2f06
+  - 2023 Cartographic Boundary Files, states 1:20m:
+    https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_state_20m.zip
+    SHA-256: 0fd2d6562708ff8182c00d5d25b5556d049ecf2794d97b89ed2dac4d5e9e2c8d
+
+USGS GNIS Domestic Names data:
+  The USGS Geographic Names Information System (GNIS) Domestic Names
+  files are public-domain U.S. Government data. The following populated
+  places were resolved by fixed GNIS Feature ID:
+  - Antioch, TN — GNIS Feature ID 1275783 (Davidson County):
+    https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_TN_Text.zip
+    SHA-256: c6de0fca4775341dd37305209794f1de55cfe18b07b484aef0cdec8048544e77
+  - Randolph, TX — GNIS Feature ID 1366003 (Fannin County):
+    https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_TX_Text.zip
+    SHA-256: cd0f744706260d53d4580d52c35fa7c4438418df82f400a68cdaad5856dd92ad
+  No USGS or GNIS endorsement of this product is implied.
+
+Natural Earth 1:50m lakes:
+  Natural Earth data is public domain. Terms of use:
+  https://www.naturalearthdata.com/about/terms-of-use/
+  - ne_50m_lakes.zip:
+    https://naciscdn.org/naturalearth/50m/physical/ne_50m_lakes.zip
+    SHA-256: f28d42c286d96b57a17aac2cbeb432f8c65532c20063495711fbc64e24666df3
+  Only the five Great Lakes were selected; no other lake geometry is emitted.
+
+Code license:
+  The generator build_census_geo.py, the verifier, and the JS wrapper code
+  are licensed Apache-2.0. The full license text is in LICENSE.
+  The source data remains public domain as described above.
+
+No non-public-domain map coordinates and no copied coordinates from the former
+TLC web assets are included. No entity suffix is asserted.

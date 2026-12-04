@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TLC Loads — free load board, post and book at $0</title>
+<meta name="description" content="Free load board. Post, search and book loads at $0. The board operator is a dispatch agency, not a broker.">
+<meta property="og:title" content="TLC Loads — free load board">
+<meta property="og:description" content="Post, search and book loads at $0.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('tlc-theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.dataset.theme = t;
+  document.documentElement.style.colorScheme = t;
+})();
+window.__ESCROW_COPY_STATE="not_live";window.__EL_ACTIVE=false;window.__v5errors=[];window.loads=[];addEventListener('error',function(e){window.__v5errors.push(String(e.message||e));});addEventListener('unhandledrejection',function(e){window.__v5errors.push('promise:'+String(e.reason||e));});
+</script>
+<link rel="stylesheet" href="/assets/styles.css?v=68">
+<link rel="stylesheet" href="/assets/route-ui.css?v=55">
+<script defer src="/assets/us-cities.js?v=63"></script>
+<script defer src="/assets/us-state-geom.js?v=63"></script>
+<script defer src="/assets/search-core.js?v=56"></script>
+<script defer src="/assets/route-ui.js?v=55"></script>
+<script defer src="/assets/app.js?v=58"></script>
+<script defer src="/assets/map-zoom.js?v=69"></script>
+<script defer src="/assets/board-ui.js?v=69"></script>
+</head>
+<body>
+<a class="skip" href="#filters">Skip to load search</a>
+
+<header class="topbar">
+  <div class="brand"><span class="mark">TL</span><span>TLC Loads</span></div>
+  <span class="pill" id="openCount">Loading loads…</span>
+  <button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">Dark mode</button>
+  <nav class="fasttabs" aria-label="Sections">
+    <button type="button" class="active" data-tab="loads">Find Loads</button>
+    <button type="button" data-tab="post">Post Load Free</button>
+    <button type="button" data-tab="carriers">Carriers</button>
+    <button type="button" data-tab="ads">Ads &amp; Pay</button>
+    <button type="button" data-tab="how">How It Works</button>
+  </nav>
+  <button type="button" class="btn cta" data-goto="post">Post Free</button>
+</header>
+
+<div class="sponsor" role="note"><span>Founding sponsor slot — one category exclusive.</span><button type="button" class="linkbtn" data-goto="ads">See Ads &amp; Pay</button></div>
+
+<main>
+<section class="view active" id="view-loads" aria-label="Find loads">
+  <form class="filters" id="filters" autocomplete="off">
+    <div class="filter-grid">
+      <label>Origin<input id="origin" type="search" list="cityList" placeholder="City or ST (deadhead from)"></label>
+      <label>Deadhead Radius<select id="radius"><option value="">Any</option><option value="25">25 mi</option><option value="50">50 mi</option><option value="100">100 mi</option><option value="150">150 mi</option><option value="250">250 mi</option></select></label>
+      <label>Destination<input id="dest" type="search" list="cityList" placeholder="City or ST (e.g. FL)"></label>
+      <label>Destination Radius<select id="destRadius"><option value="">Any</option><option value="25">25 mi</option><option value="50">50 mi</option><option value="100">100 mi</option><option value="150">150 mi</option><option value="250">250 mi</option></select></label>
+      <label>Equipment<select id="equip"><option value="">All</option><option>Box Truck</option><option>Hotshot</option><option>Power Only</option><option>Dry Van</option><option>Flatbed</option><option>Reefer</option></select></label>
+      <label class="keep-mobile">Load Size<select id="loadSize"><option value="">All</option><option value="TL">TL</option><option value="LTL">LTL</option></select></label>
+      <label>Pickup<select id="pickup"><option value="">Any</option><option value="today">Today</option><option value="tomorrow">Tomorrow</option><option value="3">Next 3 Days</option></select></label>
+      <label>Sort<select id="sort"><option value="rpm">Best $/mi</option><option value="rate">Highest Pay</option><option value="new">Newest</option><option value="deadhead">Shortest Deadhead</option><option value="miles">Shortest Haul</option></select></label>
+    </div>
+    <datalist id="cityList"></datalist>
+    <div class="rangegrid">
+      <div class="rangecontrol">
+        <div class="rangehead"><label for="maxLen">Length <span id="lenOut">53 ft</span></label><button type="button" class="linkbtn range-reset" data-reset-range="len">Reset</button></div>
+        <input id="maxLen" type="range" min="0" max="53" step="1" value="53" aria-label="Maximum truck length in feet">
+      </div>
+      <div class="rangecontrol">
+        <div class="rangehead"><label for="maxWt">Weight <span id="wtOut">48,000 lb</span></label><button type="button" class="linkbtn range-reset" data-reset-range="wt">Reset</button></div>
+        <input id="maxWt" type="range" min="0" max="48000" step="500" value="48000" aria-label="Maximum weight in pounds">
+      </div>
+    </div>
+    <div class="activefilters" id="activeFilters" hidden><span id="filterCount"></span><div class="filter-chips" id="filterChips"></div><button type="button" class="btn subtle" data-clear-filters>Clear filters</button></div>
+    <div class="rangenote" id="rangeNote" role="status" hidden></div>
+    <div class="filterrow"><div class="pills" id="equipPills" aria-label="Equipment quick filters"></div><details class="morefilters"><summary>More filters</summary><div class="moregrid">
+      <label>Max Weight<select id="maxWeight"><option value="">Any</option><option value="10500">≤ 10,500 lb</option><option value="5000">≤ 5,000 lb</option></select></label>
+      <label>Min $/mi<input id="minRpm" type="number" min="0" step="0.10" placeholder="e.g. 1.50"></label>
+      <label>Pickup<select id="pickupM"><option value="">Any</option><option value="today">Today</option><option value="tomorrow">Tomorrow</option><option value="3">Next 3 Days</option></select></label>
+      <label>Sort<select id="sortM"><option value="rpm">Best $/mi</option><option value="rate">Highest Pay</option><option value="new">Newest</option><option value="deadhead">Shortest Deadhead</option><option value="miles">Shortest Haul</option></select></label>
+    </div></details></div>
+  </form>
+
+  <div class="mathbar">
+    <details><summary>My Truck Math — set cost/mi (saved in this browser)</summary><div class="mathgrid">
+      <label>Cost / mi<input id="costMi" type="number" step="0.01" value="1.85"></label>
+      <label>MPG<input id="mpg" type="number" step="0.1" placeholder="9"></label>
+      <label>Diesel $/gal<input id="diesel" type="number" step="0.01" placeholder="3.85"></label>
+      <label>Fixed $/mi<input id="fixedMi" type="number" step="0.01" value="0"></label>
+    </div></details>
+    <span class="hint" id="mathHint">Rated loads show est. net using your cost/mi.</span>
+    <div class="savedbar" id="savedBar"></div>
+  </div>
+
+  <div class="boardhead"><b id="resultCount">Loads</b><div class="results-tools"><button type="button" class="btn subtle" data-open-backhauls>Find Backhauls</button><button type="button" class="btn subtle" data-open-rate-check>Rate Check</button><div class="viewtoggle" role="group" aria-label="View"><button type="button" data-view="table" class="active">Table</button><button type="button" data-view="cards">Cards</button><button type="button" data-view="map">Map</button></div><label class="check"><input type="checkbox" id="ratedOnly"> Rated Only</label></div><span class="board-note">Posting, searching and booking are free.</span></div>
+  <div id="tableWrap" class="tablewrap"></div>
+  <div id="cardsWrap" class="cards"></div>
+  <div id="mapWrap" class="mapwrap" hidden></div>
+</section>
+
+<section class="view" id="view-post" aria-label="Post a load free">
+  <h1>Post a load — free</h1>
+  <p class="sub">No subscription, no account, no card. Your load appears on the board for everyone to see.</p>
+  <form id="postForm" class="panel" novalidate>
+    <div class="row2"><label>Pickup city *<input id="fOrigin" required placeholder="Detroit, MI"></label><label>Delivery city *<input id="fDest" required placeholder="Nashville, TN"></label></div>
+    <div class="row2"><label>Equipment<select id="fEquip"><option>Box Truck</option><option>Hotshot</option><option>Power Only</option><option>Dry Van</option><option>Flatbed</option><option>Reefer</option></select></label><label>Truck length<input id="fTruckLength" placeholder="26 ft"></label></div>
+    <div class="row2"><label>Rate ($)<input id="fRate" type="number" min="100" step="1" required></label><label>Weight (lbs)<input id="fWeight" type="number" min="500" step="500"></label></div>
+    <div class="row2"><label>Miles <span class="hint">(estimated live)</span><input id="fMiles" type="number" min="1" step="1"></label><label>Pickup window *<input id="fPickup" required placeholder="Tomorrow · 08:00–14:00"></label></div>
+    <div class="row2"><label>Commodity<input id="fCommodity" placeholder="General freight"></label><label>Company<input id="fCompany" placeholder="Your company"></label></div>
+    <div class="row2"><label>Broker phone<input id="fBrokerPhone" type="tel" placeholder="(555) 000-0000 (example)"></label><label>Broker email<input id="fBrokerEmail" type="email" placeholder="dispatch@example.com"></label></div>
+    <div class="row2"><label>Source ref<input id="fSourceRef" placeholder="Load reference #"></label><label>Payment path<select id="fPay"><option value="net30">$ Net-30 USD</option><option value="btc" data-escrow-surface="pay-option" disabled>⚡ BTC escrow — not live on this board</option></select></label></div>
+    <label>What are they hauling? Any dock notes?<textarea id="fNotes" placeholder="Auto parts, pickup 8am–2pm, liftgate at delivery…"></textarea></label>
+    <div id="cfTurnstileMount"></div><input type="hidden" id="cf-turnstile-response">
+    <button class="btn cta wide" type="submit">Post free</button>
+    <p class="hint" data-escrow-surface="post-hint">BTC escrow is not live on this board. Posting, searching and booking are free; Net-30 USD settles directly between poster and carrier.</p>
+    <div id="postMsg" role="status"></div>
+  </form>
+  <section class="panel" id="managePanel" hidden><h2>Manage your load</h2><div id="manageBody"></div></section>
+</section>
+
+<section class="view" id="view-carriers" aria-label="Carriers">
+  <h1>Carriers</h1>
+  <p class="sub">No subscription, no document uploads. We never ask for your COI, a factoring login, or banking details — here or anywhere on this page.</p>
+  <div id="factoringMount"></div>
+  <h2>Join the Free Carrier Roster</h2>
+  <form id="carrierForm" class="panel" novalidate>
+    <div class="row2"><label>Company *<input id="cCompany" required></label><label>Equipment<select id="cEquip"><option>Box Truck</option><option>Hotshot</option><option>Power Only</option><option>Dry Van</option><option>Flatbed</option><option>Reefer</option></select></label></div>
+    <div class="row2"><label>Contact *<input id="cContact" required></label><label>MC / DOT *<input id="cMc" required></label></div>
+    <div class="row2"><label>Home base<input id="cHome"></label><label>Lanes<input id="cLanes"></label></div>
+    <div id="carrierMsg" role="status"></div>
+    <button class="btn cta wide" type="submit">Join the free roster</button>
+  </form>
+</section>
+
+<section class="view" id="view-ads" aria-label="Ads and Pay">
+  <h1>Advertise here — reach the people moving freight</h1>
+  <p class="sub">Two placements, sold flat. This board is new, so there are no audience or impression numbers on this card — we won't invent traffic we haven't measured. What you buy is placement plus one category exclusive: your brand is the only one in its category on the board. Relevant freight-industry ads only — factoring, insurance, fuel cards, equipment, ELD &amp; TMS software. No interstitials, no ads dressed up as loads, no competitor ads — and ads never cost carriers or shippers anything.</p>
+  <div class="row2"><div class="panel"><b>Top banner — leaderboard</b><p>The 728×90 leaderboard under the header — live at the top of this page right now, on every visit.</p><p class="rate-big2">$199<span>/mo</span></p><p class="price-note">3-month founding term · one category exclusive · then month-to-month</p></div><div class="panel"><b>Rectangle — sidebar / in-feed</b><p>The 300×250 rectangle beside the board and the payment panel — in view while carriers scan loads and walk a load through payment.</p><p class="rate-big2">$99<span>/mo</span></p><p class="price-note">3-month founding term · one category exclusive · then month-to-month</p></div></div>
+  <p><span class="hint">Advertising contact is configured by the site operator.</span> <button class="btn" id="adPayBtn" type="button">Pay for ad</button> <a class="btn" id="usdPayBtn" href="#" hidden>Pay with card</a></p>
+  <div id="adPayBox" hidden>
+    <label>Company<input id="adCompany"></label><label>Category<select id="adCategory"><option>factoring</option><option>insurance</option><option>fuel cards</option><option>equipment</option><option>other</option></select></label>
+    <label>Placement<select id="adPlacement"><option value="banner">banner</option><option value="rectangle">rectangle</option></select></label>
+    <label>Email<input id="adEmail" type="email"></label>
+    <div id="adTurnstileMount"></div><input type="hidden" id="ad-turnstile-response">
+    <button class="btn cta" id="adCheckout" type="button">Pay for ad</button><div id="adCheckoutMsg"></div>
+  </div>
+  <h2>BTC / USD / USDC payments</h2>
+  <div class="panel legacy" id="payWrap">
+    <label>Amount (USD)<input id="btcUsd" type="number"></label><div id="btcRate" class="hint"></div>
+    <label>Load<select id="btcLoad"></select></label>
+    <div><button type="button" id="railLightning">⚡ BTC · Lightning</button><button type="button" id="railOnchain">⛓ BTC · On-chain</button><button type="button" id="payUsd">$ USD</button></div>
+    <div id="btcRailHint"></div><div id="btcDemoNote"></div><div id="btcOnchainNote"></div>
+    <button type="button" id="btcCreate">Create Bitcoin invoice</button><div id="btcResult" hidden><div id="btcQr"></div><div id="btcInvoice"></div><div id="btcStatus"></div><div id="btcExpiry"></div><button type="button" id="btcAmount">Check status</button></div>
+    <div id="usdcPayChoice"><button type="button" id="usdcPayBtn">Pay with USDC</button><div id="usdcPayDetails" hidden><div id="usdcPayAddress"></div><div id="usdcPayAmount"></div><div id="usdcPayStatus"></div></div></div>
+    <div id="escrowLiveMount"></div>
+    <div id="previewOnlyNote"></div>
+  </div>
+</section>
+
+<section class="view" id="view-how" aria-label="How it works">
+  <h1>How it works</h1>
+  <h2>The fee, in plain text</h2>
+  <p>Posting, searching and booking are free. Optional dispatch services, if offered by the operator, are separate from the free board; no rate or load is promised.</p>
+  <h2 data-escrow-surface="how-h2">BTC escrow — not live</h2>
+  <p data-escrow-surface="how-lead"><strong>BTC escrow is not live on this board.</strong> Net-30 USD settles directly between poster and carrier; the operator holds no freight funds.</p>
+  <p data-escrow-surface="how-body">When an operator arms escrow, a hold invoice is funded from the Ads &amp; Pay panel; the money is locked, not received, and a named person records a release or refund decision before anything can move. It is not available on this board by default.</p>
+  <h2>Compare</h2>
+  <table><thead><tr><th>Path</th><th>Cost</th><th>Who pays</th></tr></thead><tbody><tr><td>Book it yourself</td><td>$0</td><td>Poster and carrier directly</td></tr><tr><td>Ask the operator to dispatch</td><td>Operator-set</td><td>Only if you ask them to</td></tr></tbody></table>
+  <h2>Questions, answered fast</h2>
+  <details><summary>Is this the live board?</summary><p data-escrow-surface="faq-answer">This is a self-hosted board; the operator decides whether it is public. BTC escrow is not live by default.</p></details>
+  <details><summary>Do I need Bitcoin?</summary><p>No. Net-30 USD loads settle directly between poster and carrier.</p></details>
+  <p class="footerline" data-escrow-surface="footer">TLC Loads is free to post, search and book. BTC escrow is not live by default. Net-30 USD settles directly between poster and carrier.</p>
+</section>
+</main>
+
+<footer class="sitefooter">
+  <span class="footbrand">TLC Loads</span>
+  <span>Self-hosted TLC Loads · the operator is a dispatch agency, not a broker.</span>
+</footer>
+
+<nav class="bottomtabs" aria-label="Mobile sections">
+  <button type="button" class="active" data-tab="loads">Loads</button>
+  <button type="button" data-tab="post">Post</button>
+  <button type="button" data-tab="carriers">Carriers</button>
+  <button type="button" data-tab="ads">Pay/Ads</button>
+  <button type="button" data-tab="how">More</button>
+</nav>
+
+<div class="overlay" id="detailOverlay" hidden><div class="sheet"><button type="button" class="close" id="detailClose">Close</button><div id="detailContent"></div></div></div>
+<aside class="backhaul-drawer" id="backhaulDrawer" aria-label="Find Backhauls" hidden></aside>
+<aside class="backhaul-drawer" id="rateDrawer" aria-label="Rate Check" hidden></aside>
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

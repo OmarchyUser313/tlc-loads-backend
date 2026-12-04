@@ -1,0 +1,92 @@
+/* TLC Loads — standalone route card + Map Option A route layer.
+   Tokens mirror the shared public stylesheet (Light/Dark).
+   The map itself stays dark in both themes, exactly like Map Option A.
+   All copy strings are provisional pending the operator's verbatim sign-off. */
+
+.tlc-route,.tlc-route-map{
+  --rr-canvas:#f5f6f4;--rr-panel:#ffffff;--rr-elevated:#ffffff;
+  --rr-ink:#14212b;--rr-muted:#4b5a66;--rr-line:#768590;--rr-line-strong:#62717d;
+  --rr-accent:#0b3d2e;--rr-accent-ink:#ffffff;--rr-accent-soft:#e7f2ec;
+  --rr-amber-soft:#fff8e1;--rr-amber-line:#e6b34a;--rr-amber-border:#8a5a00;--rr-amber-text:#6b4b00;
+  --rr-map-bg:#081723;--rr-map-line:#3ee08a;--rr-map-arc:#ffb454;--rr-map-grid:#16313f;
+  --rr-shadow:0 8px 24px rgba(10,18,26,.12);--rr-radius:12px;
+}
+.route-panel{margin:12px 0;min-width:0;max-width:100%}
+.route-panel .tlc-route-map{margin-top:10px}
+
+.tlc-route{
+  display:block;background:var(--rr-panel);color:var(--rr-ink);
+  border:1px solid var(--rr-line);border-radius:var(--rr-radius);
+  padding:14px;box-shadow:var(--rr-shadow);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.45;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;
+}
+.tlc-route *{box-sizing:border-box}
+[data-theme="dark"] .tlc-route,[data-theme="dark"] .tlc-route-map{
+  --rr-canvas:#0d171f;--rr-panel:#13222c;--rr-elevated:#172a35;
+  --rr-ink:#e8f1f5;--rr-muted:#a9c0cb;--rr-line:#5f7f8f;--rr-line-strong:#82a1b0;
+  --rr-accent:#3ee08a;--rr-accent-ink:#06251d;--rr-accent-soft:#173a32;
+  --rr-amber-soft:#443100;--rr-amber-line:#e6b34a;--rr-amber-border:#e6b34a;--rr-amber-text:#ffe3a8;
+  --rr-shadow:0 8px 24px rgba(0,0,0,.45);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .tlc-route,:root:not([data-theme="light"]) .tlc-route-map{
+    --rr-canvas:#0d171f;--rr-panel:#13222c;--rr-elevated:#172a35;
+    --rr-ink:#e8f1f5;--rr-muted:#a9c0cb;--rr-line:#5f7f8f;--rr-line-strong:#82a1b0;
+    --rr-accent:#3ee08a;--rr-accent-ink:#06251d;--rr-accent-soft:#173a32;
+    --rr-amber-soft:#443100;--rr-amber-line:#e6b34a;--rr-amber-border:#e6b34a;--rr-amber-text:#ffe3a8;
+    --rr-shadow:0 8px 24px rgba(0,0,0,.45);
+  }
+}
+
+.rr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rr-title{margin:0;font-size:15px;font-weight:800;letter-spacing:.01em;color:var(--rr-ink);max-width:34ch}
+.rr-mode{display:inline-flex;align-items:center;min-height:24px;padding:2px 9px;border-radius:999px;
+  border:1px solid var(--rr-line);color:var(--rr-muted);font-size:12px;font-weight:800;
+  letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.rr-mode.is-fallback{border-color:var(--rr-amber-border);background:var(--rr-amber-soft);color:var(--rr-amber-text)}
+
+.rr-figures{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:10px 0 2px}
+.rr-miles{font-size:34px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:var(--rr-ink)}
+.rr-miles small{font-size:16px;font-weight:800;margin-left:3px;color:var(--rr-muted)}
+.rr-drive{font-size:16px;font-weight:800;color:var(--rr-ink);font-variant-numeric:tabular-nums}
+.rr-drive span{display:block;font-size:12px;font-weight:700;color:var(--rr-muted);text-transform:uppercase;letter-spacing:.05em}
+
+.rr-profile{margin:8px 0 0;padding:8px 10px;border:1px solid var(--rr-line-strong);border-radius:9px;
+  background:var(--rr-accent-soft);color:var(--rr-ink);font-size:13px;font-weight:700}
+.rr-profile b{font-weight:900}
+
+.rr-toll{margin:10px 0 0;padding:9px 11px;border:1px solid var(--rr-amber-border);border-radius:9px;
+  background:var(--rr-amber-soft);color:var(--rr-amber-text);font-size:13px;font-weight:800}
+.rr-toll span{display:block;font-weight:700;margin-top:2px;color:var(--rr-amber-text)}
+
+.rr-note{margin:10px 0 0;font-size:12.5px;color:var(--rr-muted)}
+.rr-disclaimer{margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--rr-line);
+  font-size:12.5px;line-height:1.5;color:var(--rr-ink)}
+.rr-attr{margin:8px 0 0;font-size:12px;color:var(--rr-muted)}
+.rr-attr a{display:inline-flex;align-items:center;min-height:44px;color:var(--rr-muted);text-decoration:underline;font-weight:700}
+.rr-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;
+  margin-top:12px;padding:8px 14px;border:1px solid var(--rr-accent);border-radius:9px;
+  background:var(--rr-accent);color:var(--rr-accent-ink);font-size:15px;font-weight:800;cursor:pointer}
+.rr-action:hover{filter:brightness(1.06)}
+.rr-action:focus-visible{outline:3px solid var(--rr-accent);outline-offset:2px}
+
+/* ---- Map Option A route layer -------------------------------------------- */
+.tlc-route-map{position:relative;display:block;width:100%;max-width:100%;background:var(--rr-map-bg);
+  border:1px solid var(--rr-line);border-radius:var(--rr-radius);overflow:hidden}
+.tlc-route-map svg{display:block;width:100%;height:auto}
+.tlc-route-map .rr-map-caption{position:absolute;left:10px;bottom:8px;margin:0;padding:3px 8px;
+  border:1px solid #6f97a6;border-radius:8px;background:#0b1720;color:#dbe9ee;font-size:11.5px;font-weight:700}
+.tlc-route-map .rr-map-toggle{position:absolute;right:8px;top:8px;display:inline-flex;align-items:center;
+  justify-content:center;min-height:44px;min-width:44px;padding:6px 12px;border:1px solid #82a1b0;
+  border-radius:9px;background:#172a35;color:#e8f1f5;font-size:13px;font-weight:800;cursor:pointer}
+.tlc-route-map .rr-map-toggle[aria-pressed="true"]{border-color:#ffb454;color:#ffb454}
+.rr-path-line{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.rr-pin{stroke:#081723;stroke-width:2}
+.rr-map-empty{padding:14px;color:#c7dde4;font-size:13px}
+
+@media (max-width:420px){
+  .tlc-route{padding:12px}
+  .rr-miles{font-size:30px}
+  .rr-title{max-width:100%}
+}

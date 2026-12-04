@@ -1,0 +1,13 @@
+# local/deployment files — never commit
+.wrangler/
+.env
+.env.*
+.dev.vars
+wrangler.toml
+node_modules/
+venv/
+__pycache__/
+*.sqlite
+*.db
+*.log
+evidence/

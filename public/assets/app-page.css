@@ -1,0 +1,55 @@
+/* earlier revision — "Get the App" page. Uses the shared TLC Loads tokens from styles.css. */
+html{color-scheme:dark}
+body.apppage-body{padding-bottom:48px}
+.app-main{max-width:1080px;margin:0 auto;padding:16px 14px 40px}
+.topbar-back{margin-left:auto;white-space:nowrap}
+.apppage-body .brand{white-space:nowrap}
+@media(max-width:480px){.apppage-body .topbar .pill{display:none}}
+.fieldlabel{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.app-main code{overflow-wrap:anywhere}
+.app-hero{padding:10px 0 2px}
+.badge-tester{display:inline-flex;align-items:center;gap:6px;background:var(--amber);color:var(--amber-ink);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.badge-tester::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber-ink);opacity:.8}
+.app-hero h1{font-size:clamp(28px,4.6vw,40px);line-height:1.12;margin:14px 0 8px;letter-spacing:-.01em}
+.lead{font-size:17.5px;line-height:1.5;color:var(--muted);max-width:64ch;margin:0}
+.app-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;margin-top:20px;align-items:start}
+@media(max-width:860px){.app-grid{grid-template-columns:1fr}}
+.app-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}
+.app-card h2{margin:0 0 6px;font-size:20px;line-height:1.25}
+.app-card p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+.dl-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:14px 16px;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:12px;text-decoration:none;font-weight:850}
+.dl-btn:hover{filter:brightness(1.05)}
+.dl-btn:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.dl-btn .dl-main{font-size:18px;line-height:1.2}
+.dl-btn .dl-sub{font-size:13px;font-weight:700;opacity:.85}
+.app-meta{margin:10px 0 0;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hashbox{margin-top:10px;background:var(--subtle-bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.hashbox .label{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.hashbox code{display:block;margin-top:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.55;word-break:break-all;color:var(--ink)}
+.notes{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+.notes li{margin:7px 0;line-height:1.45}
+.repo-url{display:block;margin:8px 0 0;background:var(--input-bg);border:1px solid var(--line-strong);border-radius:8px;padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;color:var(--ink);word-break:break-all}
+.quickopen{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--link);font-weight:700;font-size:14.5px;overflow-wrap:anywhere;word-break:break-word}
+.steps{margin:4px 0 0;padding:0;list-style:none;counter-reset:step}
+.steps li{counter-increment:step;position:relative;margin:0 0 12px;padding-left:38px;font-size:14.5px;line-height:1.45;color:var(--muted)}
+.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);border:1px solid var(--line);color:var(--ink);font-weight:850;font-size:13.5px;display:flex;align-items:center;justify-content:center}
+.steps strong{color:var(--ink)}
+.qr-section{margin-top:14px}
+.qrwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}
+@media(max-width:560px){.qrwrap{grid-template-columns:1fr}}
+.qrfig{margin:0;text-align:center}
+.qrtile{background:#fff;border-radius:12px;padding:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(0,0,0,.35)}
+.qrtile img{display:block;width:100%;height:auto;max-width:300px}
+.qrfig figcaption{margin-top:8px;font-size:13.5px;color:var(--muted);line-height:1.4}
+.qrfig figcaption code{font-size:12.5px;color:var(--ink);word-break:break-all}
+.callout{margin-top:14px;border-left:3px solid var(--amber-line);background:var(--subtle-bg);border-radius:0 9px 9px 0;padding:10px 14px;font-size:14px;color:var(--muted)}
+.callout strong{color:var(--ink)}
+.app-foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);line-height:1.5}
+.app-foot a{color:var(--link)}
+
+/* earlier revision — official F-Droid "Get it on F-Droid" badge. The artwork is transparent with white
+   outline + white lettering, so it sits straight on the dark card (no light pill). */
+.fdroid-attrib{display:inline-flex;align-items:center;justify-content:center;margin:2px 0 12px;border-radius:10px}
+.fdroid-attrib img{display:block;width:200px;height:auto;max-width:100%}
+a.fdroid-attrib:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(max-width:360px){.fdroid-attrib img{width:176px}}

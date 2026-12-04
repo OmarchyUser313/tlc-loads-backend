@@ -1,0 +1,11 @@
+TLC Loads backend
+Copyright 2026 TLC Loads contributors
+
+This product includes geo data derived from U.S. Census Bureau and U.S. Geological
+Survey sources (public domain) and Natural Earth (public domain). See
+LICENSE-GEO.txt and NOTICE-GEO.txt.
+
+public/assets/qrcode.js is MIT-licensed; its original copyright and permission
+notice are retained in that file.
+
+The code is licensed under the Apache License, Version 2.0. See LICENSE.
