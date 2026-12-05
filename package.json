@@ -1,1 +1,6 @@
-{ "name": "tlc-loads-backend", "private": true, "type": "module" }
+{
+  "name": "tlc-loads-backend",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0"
+}
